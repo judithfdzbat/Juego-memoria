@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memory Match Pro</title>
+  <meta name="description" content="Mini‑juego de memoria en DOM puro: accesible, responsive, con ranking, atajos y animaciones." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Memory <span>Match</span> Pro</h1>
+    <nav class="actions">
+      <button id="newGameBtn" class="primary">Nueva partida</button>
+      <button id="pauseBtn" class="ghost" aria-pressed="false" aria-label="Pausar">Pausa</button>
+      <button id="helpBtn" class="ghost" aria-label="Ayuda">Ayuda</button>
+      <button id="settingsBtn" class="ghost" aria-label="Ajustes">Ajustes</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel hud" aria-label="Marcadores">
+      <div class="stat"><span class="label">Tiempo</span><span id="time" class="value">00:00</span></div>
+      <div class="stat"><span class="label">Movimientos</span><span id="moves" class="value">0</span></div>
+      <div class="stat"><span class="label">Parejas</span><span id="pairs" class="value">0/0</span></div>
+      <div class="stat best"><span class="label">Acertadas (⚙️)</span><span id="best" class="value">—</span></div>
+    </section>
+
+    <section class="panel board-wrap" aria-live="polite">
+      <div id="board" class="board" aria-label="Tablero de cartas"></div>
+    </section>
+
+    <aside class="panel sidebar" aria-label="Panel lateral">
+      <h2>Partida</h2>
+      <form id="gameForm">
+        <label class="row">
+          Dificultad
+          <select id="difficulty" name="difficulty">
+            <option value="easy">Fácil (8 parejas)</option>
+            <option value="normal" selected>Normal (10 parejas)</option>
+            <option value="hard">Difícil (12 parejas)</option>
+          </select>
+        </label>
+        <label class="row">
+          Tema
+          <select id="theme" name="theme">
+            <option value="aurora" selected>Aurora</option>
+            <option value="midnight">Midnight</option>
+            <option value="sunset">Sunset</option>
+            <option value="mono">Monocromo</option>
+          </select>
+        </label>
+        <label class="row checkbox">
+          <input type="checkbox" id="sound" name="sound" />
+          Sonidos
+        </label>
+        <button type="button" id="applyBtn" class="secondary">Aplicar</button>
+      </form>
+
+      <hr />
+      <h2>Ayuda rápida</h2>
+      <ul class="help">
+        <li>Flechas para moverte.</li>
+        <li>Intro o Espacio para voltear.</li>
+        <li>P para pausar, N para nueva partida.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <dialog id="winModal" class="modal">
+    <form method="dialog" class="modal-card">
+      <h3>🎉 ¡Completado!</h3>
+      <p id="summary"></p>
+      <menu class="controls">
+        <button value="close" class="ghost">Cerrar</button>
+        <button id="playAgainBtn" class="primary" value="again">Jugar otra vez</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="helpModal" class="modal">
+    <form method="dialog" class="modal-card">
+      <h3>Ayuda</h3>
+      <p>Encuentra todas las parejas. Controla el tiempo y minimiza movimientos para mejorar tu puntuación.</p>
+      <ul class="help">
+        <li>Atajos: <kbd>N</kbd> nueva, <kbd>P</kbd> pausa, <kbd>←↑→↓</kbd> moverse, <kbd>Espacio/Intro</kbd> voltear.</li>
+        <li>Accesibilidad: cartas como <em>botones</em>, orden de tabulación lógico, y región viva.</li>
+      </ul>
+      <menu class="controls">
+        <button value="close" class="primary">Entendido</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="settingsModal" class="modal">
+    <form method="dialog" class="modal-card">
+      <h3>Ajustes</h3>
+      <p>Los mismos que ves en el panel lateral. Puedes cerrarlo con Esc.</p>
+      <menu class="controls">
+        <button value="close" class="primary">Cerrar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
